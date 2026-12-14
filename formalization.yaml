@@ -1,0 +1,101 @@
+version: "v0.4"
+project:
+  name: "A degree-uniform bound on planar polynomial limit cycles"
+  description: >-
+    For every positive integer d there is a natural number B such that
+    every planar polynomial vector field with real coefficients and total
+    degree at most d has at most B limit cycles in the whole plane.
+    A limit cycle is the image of a nonconstant periodic solution with
+    an open neighbourhood containing no other whole periodic orbit.
+    Each distinct image counts once. This proves finiteness of the
+    Hilbert number in the second part of Hilbert's sixteenth problem.
+  authors: ["Alex Gerko"]
+  responsible_maintainers: ["Alex Gerko"]
+  license: "0BSD"
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["34C07", "34C08", "37C27"]
+sources:
+  - title: "Anonymous manuscript on degree-uniform bounds for limit cycles (descriptive title)"
+    authors: ["Anonymous"]
+    type: paper
+    location: "Private 944-page manuscript, Theorem A in §1.1"
+    relationship: formalizes
+    note: >-
+      The proof guides refer to this unpublished version, identified by
+      SHA-256 be9a136b3ab6f3f71e7129a8d7a7dc40f24515030c36289c9848650fa46e2341.
+      The repository does not include the PDF. Readers without it cannot
+      independently check the correspondence with its individual arguments.
+  - title: "Uniform bounds for planar polynomial limit cycles"
+    authors: ["OpenAI"]
+    type: paper
+    id: "https://github.com/openai/math/tree/main/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026"
+    location: "24 September 2026, Theorem 1.1"
+    relationship: background
+    note: >-
+      This public preprint states the same uniform boundedness result.
+      Its numbering differs from that of the private source.
+related_formalizations:
+  - id: "https://github.com/agerko1729/dulac-finiteness/tree/a907dbd98ab35dcbb78eade4029bd3110484548b"
+    relationship: builds-on
+    note: >-
+      The repository includes 31 modules from this revision for the
+      orbit definitions, analytic flows and planar dynamics. The
+      degree-uniform proof does not invoke the fixed-field finiteness theorem.
+  - id: "https://github.com/agerko1729/hilbert-16-quadratic"
+    relationship: adapts
+    note: >-
+      Several flow and passage modules descend from FourCycles through
+      the Dulac project. The proof uses no bound for quadratic fields.
+  - id: "https://github.com/rkirov/jordan_pick/tree/7905cd4c75038b823a8204e5474996905dd50800"
+    relationship: builds-on
+    note: "Rado Kirov's Jordan curve theorem supplies planar separation."
+status:
+  scope: >-
+    The bound holds simultaneously for all fields of degree at most d,
+    with no restriction on the coefficients, singularities or locations
+    of the cycles. The project also deduces finiteness in degree zero.
+    It gives no numerical bound in general degree and does not address
+    the arrangement of limit cycles or the first part of Hilbert's
+    sixteenth problem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+fidelity:
+  divergences: >-
+    The proof follows the private manuscript's strategy with changes
+    to several intermediate arguments. These include choosing a common
+    regular tilt for countably many parameter values, proving local
+    finiteness using real analytic preparation, and allowing distinct
+    higher coefficients on the two sides of a complex path. The argument
+    carries estimates for derivatives through successive implicit changes
+    of variables. The proof map describes these adaptations. The project
+    does not formalize every auxiliary claim in the manuscript.
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Under the maintainer's direction, agents adapted the mathematical
+        arguments, wrote and checked the Lean proofs, prepared the module
+        port and wrote the documentation and metadata.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Agents checked the quantifier order and the orbit and isolation
+    conventions against the source. They audited transitive axiom
+    dependencies and replayed the original development's main proof
+    with the Lean kernel and Lean4Lean. The verification record describes
+    the checks for this release. No independent human review is claimed.
+alignment:
+  namespace: "Hilbert16.ODE"
+  statements:
+    - source: "Theorem A, §1.1 of the private manuscript"
+      lean: "Hilbert16.ODE.degree_uniform"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Challenge.lean states Hilbert16.ODE.Uniform using only Mathlib.
+        Solution.lean supplies the proof. The placeholder in Challenge.lean
+        is excluded from the proof and the sorry count.
